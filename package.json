@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "vercel-build": "NITRO_PRESET=vercel vite build",
     "build:dev": "vite build --mode development",
-    "preview": "vite preview",
+    "preview": "npx nitro preview --port 4173",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

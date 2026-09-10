@@ -15,6 +15,6 @@ export default defineConfig({
   // When this project is built outside the Lovable sandbox (e.g. downloaded ZIP deployed to Vercel),
   // target the Vercel Nitro preset. Inside the Lovable sandbox this is overridden automatically.
   nitro: {
-    preset: "vercel",
+    preset: process.env.NITRO_PRESET || "vercel",
   },
 });
