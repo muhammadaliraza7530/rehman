@@ -268,7 +268,7 @@ function LicenseSection() {
       title: "SECP Registration (Securities and Exchange Commission of Pakistan)",
       caption:
         "Rehman Construction & Enterprises (SMC-Private) Limited is officially incorporated and registered under the Companies Act, 2017 with SECP, ensuring full corporate compliance, transparency, and business accountability.",
-      image: "/public/SECP.png",
+      image: "/SECP.png",
       link: "/SECP.pdf",
       label: "SECP",
     },
