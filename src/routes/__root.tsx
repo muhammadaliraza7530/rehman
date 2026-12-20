@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
+  type ErrorComponentProps,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -17,6 +18,7 @@ import { GlowLayer } from "@/components/GlowLayer";
 import { SiteBackgroundVideo } from "@/components/SiteBackgroundVideo";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { CostCalculatorFloat } from "@/components/CostCalculatorFloat";
+import { InstallApp } from "@/components/InstallApp";
 
 
 
@@ -42,7 +44,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -93,6 +95,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Rehman Construction & Enterprises" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#111111" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-title", content: "Rehman" },
     ],
     links: [
       {
@@ -106,7 +113,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap",
       },
 
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/icon192", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/icon192" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
 
@@ -121,6 +130,12 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__deferredInstallPrompt=e;});if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}",
+          }}
+        />
       </head>
       <body>
         {children}
@@ -146,6 +161,7 @@ function RootComponent() {
         <Footer />
         <CostCalculatorFloat />
         <WhatsAppFloat />
+        <InstallApp />
       </div>
     </QueryClientProvider>
   );

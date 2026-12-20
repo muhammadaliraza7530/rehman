@@ -14,6 +14,9 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as IconMaskable512RouteImport } from './routes/icon-maskable512'
+import { Route as Icon192RouteImport } from './routes/icon192'
+import { Route as Icon512RouteImport } from './routes/icon512'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
@@ -44,6 +47,21 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IconMaskable512Route = IconMaskable512RouteImport.update({
+  id: '/icon-maskable512',
+  path: '/icon-maskable512',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Icon192Route = Icon192RouteImport.update({
+  id: '/icon192',
+  path: '/icon192',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Icon512Route = Icon512RouteImport.update({
+  id: '/icon512',
+  path: '/icon512',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProcessRoute = ProcessRouteImport.update({
   id: '/process',
   path: '/process',
@@ -71,6 +89,9 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRoute
   '/calculator': typeof CalculatorRoute
   '/contact': typeof ContactRoute
+  '/icon-maskable512': typeof IconMaskable512Route
+  '/icon192': typeof Icon192Route
+  '/icon512': typeof Icon512Route
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -82,6 +103,9 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogRoute
   '/calculator': typeof CalculatorRoute
   '/contact': typeof ContactRoute
+  '/icon-maskable512': typeof IconMaskable512Route
+  '/icon192': typeof Icon192Route
+  '/icon512': typeof Icon512Route
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -94,6 +118,9 @@ export interface FileRoutesById {
   '/blog': typeof BlogRoute
   '/calculator': typeof CalculatorRoute
   '/contact': typeof ContactRoute
+  '/icon-maskable512': typeof IconMaskable512Route
+  '/icon192': typeof Icon192Route
+  '/icon512': typeof Icon512Route
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -107,6 +134,9 @@ export interface FileRouteTypes {
     | '/blog'
     | '/calculator'
     | '/contact'
+    | '/icon-maskable512'
+    | '/icon192'
+    | '/icon512'
     | '/process'
     | '/services'
     | '/projects/$slug'
@@ -118,6 +148,9 @@ export interface FileRouteTypes {
     | '/blog'
     | '/calculator'
     | '/contact'
+    | '/icon-maskable512'
+    | '/icon192'
+    | '/icon512'
     | '/process'
     | '/services'
     | '/projects/$slug'
@@ -129,6 +162,9 @@ export interface FileRouteTypes {
     | '/blog'
     | '/calculator'
     | '/contact'
+    | '/icon-maskable512'
+    | '/icon192'
+    | '/icon512'
     | '/process'
     | '/services'
     | '/projects/$slug'
@@ -141,6 +177,9 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRoute
   CalculatorRoute: typeof CalculatorRoute
   ContactRoute: typeof ContactRoute
+  IconMaskable512Route: typeof IconMaskable512Route
+  Icon192Route: typeof Icon192Route
+  Icon512Route: typeof Icon512Route
   ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
@@ -184,6 +223,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/icon-maskable512': {
+      id: '/icon-maskable512'
+      path: '/icon-maskable512'
+      fullPath: '/icon-maskable512'
+      preLoaderRoute: typeof IconMaskable512RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icon192': {
+      id: '/icon192'
+      path: '/icon192'
+      fullPath: '/icon192'
+      preLoaderRoute: typeof Icon192RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icon512': {
+      id: '/icon512'
+      path: '/icon512'
+      fullPath: '/icon512'
+      preLoaderRoute: typeof Icon512RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/process': {
       id: '/process'
       path: '/process'
@@ -221,6 +281,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRoute,
   CalculatorRoute: CalculatorRoute,
   ContactRoute: ContactRoute,
+  IconMaskable512Route: IconMaskable512Route,
+  Icon192Route: Icon192Route,
+  Icon512Route: Icon512Route,
   ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
