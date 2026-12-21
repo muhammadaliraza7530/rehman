@@ -19,6 +19,7 @@ import { Route as Icon192RouteImport } from './routes/icon192'
 import { Route as Icon512RouteImport } from './routes/icon512'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ShareLogoRouteImport } from './routes/share-logo'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
@@ -72,6 +73,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShareLogoRoute = ShareLogoRouteImport.update({
+  id: '/share-logo',
+  path: '/share-logo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/icon512': typeof Icon512Route
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/share-logo': typeof ShareLogoRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/icon512': typeof Icon512Route
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/share-logo': typeof ShareLogoRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects': typeof ProjectsIndexRoute
 }
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/icon512': typeof Icon512Route
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/share-logo': typeof ShareLogoRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/icon512'
     | '/process'
     | '/services'
+    | '/share-logo'
     | '/projects/$slug'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/icon512'
     | '/process'
     | '/services'
+    | '/share-logo'
     | '/projects/$slug'
     | '/projects'
   id:
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/icon512'
     | '/process'
     | '/services'
+    | '/share-logo'
     | '/projects/$slug'
     | '/projects/'
   fileRoutesById: FileRoutesById
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   Icon512Route: typeof Icon512Route
   ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
+  ShareLogoRoute: typeof ShareLogoRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
@@ -258,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/share-logo': {
+      id: '/share-logo'
+      path: '/share-logo'
+      fullPath: '/share-logo'
+      preLoaderRoute: typeof ShareLogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/': {
       id: '/projects/'
       path: '/projects'
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   Icon512Route: Icon512Route,
   ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
+  ShareLogoRoute: ShareLogoRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
