@@ -18,7 +18,7 @@ import { GlowLayer } from "@/components/GlowLayer";
 import { SiteBackgroundVideo } from "@/components/SiteBackgroundVideo";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { CostCalculatorFloat } from "@/components/CostCalculatorFloat";
-import { InstallApp } from "@/components/InstallApp";
+import { AppChrome, InstallOurApp, InstallStrip } from "@/components/InstallApp";
 
 
 
@@ -158,15 +158,17 @@ function RootComponent() {
       <div className="relative flex min-h-screen flex-col">
         <SiteBackgroundVideo />
         <GlowLayer />
+        <InstallStrip />
+        <AppChrome />
         <Header />
         <main className="flex-1">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
+        <InstallOurApp />
         <Footer />
         <CostCalculatorFloat />
         <WhatsAppFloat />
-        <InstallApp />
       </div>
     </QueryClientProvider>
   );

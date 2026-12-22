@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "web-only fixed inset-x-0 top-10 z-50 transition-all duration-500",
         scrolled ? "border-b border-border bg-background/85 backdrop-blur-xl" : "bg-transparent",
       )}
     >

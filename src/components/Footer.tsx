@@ -4,7 +4,7 @@ import { navLinks, site } from "@/lib/site-data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card/40">
+    <footer className="web-only border-t border-border bg-card/40">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-4 lg:px-8">
         <div className="lg:col-span-2">
           <div className="flex items-center gap-3">

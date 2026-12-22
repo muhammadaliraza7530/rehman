@@ -1,4 +1,4 @@
-const CACHE = "rehman-v1";
+const CACHE = "rehman-v2";
 self.addEventListener("install", () => {
   self.skipWaiting();
 });

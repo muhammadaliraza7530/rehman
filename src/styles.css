@@ -418,3 +418,12 @@ textarea {
     oklch(98% 0.004 90 / 0.88)
   );
 }
+
+/* Installed app (standalone) real-app layout, browser website unchanged */
+.app-only { display: none; }
+@media (display-mode: standalone) {
+  .app-only { display: flex; }
+  .web-only { display: none !important; }
+  body { padding-bottom: 76px; padding-top: 64px; }
+  .wa-float { bottom: 92px; }
+}
